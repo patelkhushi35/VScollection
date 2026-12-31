@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || '/api'
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://vscollection-backend.onrender.com/api' : '/api')
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('vsc-admin-token')

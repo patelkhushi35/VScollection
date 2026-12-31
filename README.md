@@ -24,7 +24,7 @@ A MERN starter for a custom tailoring shop: a React/Vite storefront backed by an
    npm run dev
    ```
 
-   The storefront runs at `http://localhost:5173`; the API runs at `http://localhost:5000`. Vite proxies `/api` requests to Express. The API seeds the three sample tailoring services when MongoDB starts.
+   The storefront runs at `http://localhost:5173`; the API runs at `http://localhost:5000`. Vite proxies `/api` requests to Express. The API seeds the three sample tailoring services when MongoDB starts. The API also allows the deployed storefront at `https://vscollection.onrender.com`; set `CLIENT_URL` to allow a different frontend origin.
 
 ## Admin account
 

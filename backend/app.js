@@ -8,8 +8,11 @@ import { serviceRouter } from './routes/serviceRoutes.js'
 
 const app = express()
 const allowedOrigin = process.env.CLIENT_URL
+const allowedOrigins = allowedOrigin
+  ? [allowedOrigin, 'https://vscollection.onrender.com']
+  : undefined
 
-app.use(cors(allowedOrigin ? { origin: allowedOrigin } : {}))
+app.use(cors(allowedOrigins ? { origin: allowedOrigins } : {}))
 app.use(express.json({ limit: '1mb' }))
 app.use('/api/auth', authRouter)
 app.use('/api/services', serviceRouter)
