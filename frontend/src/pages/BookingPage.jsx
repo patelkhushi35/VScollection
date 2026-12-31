@@ -5,6 +5,8 @@ import { services } from '../data/siteContent'
 import { apiRequest } from '../services/api'
 import { localDateValue } from '../utils/localDateValue'
 
+const WHATSAPP_NUMBER = '917572987816'
+
 function BookingPage() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -17,13 +19,25 @@ function BookingPage() {
     setBusy(true)
     const formElement = event.currentTarget
     const form = new FormData(event.currentTarget)
+    const appointment = Object.fromEntries(form.entries())
     try {
       await apiRequest('/appointments', {
         method: 'POST',
-        body: JSON.stringify(Object.fromEntries(form.entries())),
+        body: JSON.stringify(appointment),
       })
       formElement.reset()
-      setSuccess('Your request is in. We’ll be in touch to confirm your appointment.')
+      const message = [
+        'Hello, I would like to request an appointment.',
+        `Name: ${appointment.customerName}`,
+        `Email: ${appointment.customerEmail}`,
+        `Phone: ${appointment.customerPhone}`,
+        `Service: ${appointment.service}`,
+        `Preferred date: ${appointment.date}`,
+        `Preferred time: ${appointment.time}`,
+        appointment.notes ? `Additional details: ${appointment.notes}` : '',
+      ].filter(Boolean).join('\n')
+      setSuccess('Your request is saved. Opening WhatsApp with your appointment details…')
+      window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`)
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -63,7 +77,7 @@ function BookingPage() {
           {error && <p aria-live="polite" className="form-error">{error}</p>}
           {success && <p aria-live="polite" className="form-success">{success}</p>}
           <button className="button button-dark form-submit" disabled={busy} type="submit">
-            {busy ? 'Sending request…' : 'Request appointment'} <ArrowRight size={16} />
+            {busy ? 'Saving appointment…' : 'Continue to WhatsApp'} <ArrowRight size={16} />
           </button>
         </form>
       </main>

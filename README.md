@@ -42,7 +42,7 @@ If you have no existing user to promote, provision an admin record through trust
 ## Included starter features
 
 - Responsive public home, services, gallery, and contact pages
-- Guest appointment requests and tailoring orders with contact details and optional measurements
+- Guest appointment requests and tailoring orders with contact details and optional measurements; appointment requests are saved and then opened as a prefilled WhatsApp message
 - Admin sign-in with hashed-password verification and JWT sessions
 - Admin order-status view; customer account order tracking is not included
 - Service seeding and API health endpoint
